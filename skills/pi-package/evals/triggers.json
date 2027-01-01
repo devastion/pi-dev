@@ -1,0 +1,18 @@
+[
+  {
+    "query": "Bundle my pi extensions so that my team can install them with pi install.",
+    "should_trigger": true
+  },
+  {
+    "query": "Publish my pi skills to npm.",
+    "should_trigger": true
+  },
+  {
+    "query": "Publish our React component library to npm.",
+    "should_trigger": false
+  },
+  {
+    "query": "Update the lodash dependency.",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "name": "@devastion/pi-dev",
+  "version": "0.0.0",
+  "description": "Build and check pi coding agent resources: extensions, skills, prompts, subagents, MCP servers and packages.",
+  "keywords": [
+    "pi-package"
+  ],
+  "homepage": "https://github.com/devastion/pi-dev#readme",
+  "bugs": {
+    "url": "https://github.com/devastion/pi-dev/issues"
+  },
+  "license": "MIT",
+  "author": "Dimitar Banev <48967408+devastion@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devastion/pi-dev.git"
+  },
+  "bin": {
+    "pi-dev": "dist/cli.mjs"
+  },
+  "files": [
+    "agents",
+    "dist",
+    "extensions",
+    "skills"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "pi -e .",
+    "test": "vp test",
+    "check": "vp check",
+    "prepublishOnly": "vp check && vp test",
+    "prepare": "vp config || exit 0",
+    "build": "vp pack",
+    "prepack": "vp pack"
+  },
+  "dependencies": {
+    "@earendil-works/pi-schema": "1.12.0",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "0.4.0",
+    "@earendil-works/pi-ai": "1.12.0",
+    "@earendil-works/pi-coding-agent": "1.12.0",
+    "@types/node": "^26.6.5",
+    "typebox": "1.3.27",
+    "typescript": "^7.0.2",
+    "vite-plus": "1.12.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "warn"
+    }
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "pi-subagents": {
+    "agents": [
+      "./agents"
+    ]
+  }
+}

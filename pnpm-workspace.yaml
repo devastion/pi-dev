@@ -1,0 +1,9 @@
+allowBuilds:
+  protobufjs: false
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+overrides:
+  vite@*: 'catalog:'
+permissions:
+  '@cloudflare/oxlint-config':
+    skills: false

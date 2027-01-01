@@ -1,0 +1,18 @@
+[
+  {
+    "query": "Call pi from a Node.js script and read its answer.",
+    "should_trigger": true
+  },
+  {
+    "query": "Run pi in GitHub Actions to review each pull request.",
+    "should_trigger": true
+  },
+  {
+    "query": "Call the GitHub API from a Node.js script.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a lint job to our GitHub Actions workflow.",
+    "should_trigger": false
+  }
+]

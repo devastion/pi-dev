@@ -1,0 +1,22 @@
+[
+  {
+    "query": "Add a tool to pi that looks up a ticket in our tracker by its number.",
+    "should_trigger": true
+  },
+  {
+    "query": "I want pi to refuse any bash command that contains git push --force.",
+    "should_trigger": true
+  },
+  {
+    "query": "Make a pi footer that shows the current Kubernetes context.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a --verbose flag to the command line tool in this repository.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a browser extension that hides ads.",
+    "should_trigger": false
+  }
+]

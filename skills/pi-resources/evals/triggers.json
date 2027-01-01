@@ -1,0 +1,26 @@
+[
+  {
+    "query": "Create a pi skill that explains how we write database migrations.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add a /standup command to pi that just sends a fixed prompt.",
+    "should_trigger": true
+  },
+  {
+    "query": "Add the Sentry MCP server to pi for this project.",
+    "should_trigger": true
+  },
+  {
+    "query": "Turn off the bash tool by default in pi for this project.",
+    "should_trigger": true
+  },
+  {
+    "query": "Explain what a database migration is.",
+    "should_trigger": false
+  },
+  {
+    "query": "Change the log level in our application settings.",
+    "should_trigger": false
+  }
+]

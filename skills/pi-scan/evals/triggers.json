@@ -1,0 +1,18 @@
+[
+  {
+    "query": "Look at this repository and suggest what to put into .pi.",
+    "should_trigger": true
+  },
+  {
+    "query": "Set up pi for this project.",
+    "should_trigger": true
+  },
+  {
+    "query": "Look at this repository and summarize its architecture.",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up ESLint for this project.",
+    "should_trigger": false
+  }
+]

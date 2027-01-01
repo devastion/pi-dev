@@ -1,0 +1,18 @@
+[
+  {
+    "query": "pi does not load my extension in .pi/extensions. Why?",
+    "should_trigger": true
+  },
+  {
+    "query": "Would updating pi to the next version break my extensions?",
+    "should_trigger": true
+  },
+  {
+    "query": "The unit tests fail with a timeout. Why?",
+    "should_trigger": false
+  },
+  {
+    "query": "Would updating React break this application?",
+    "should_trigger": false
+  }
+]
