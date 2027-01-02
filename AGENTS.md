@@ -49,3 +49,4 @@ A pi package that builds and checks pi resources. `README.md` describes its beha
 - Packages pi provides are `*` peer dependencies with a matching dev dependency.
 - Tests never call a real model. Use pi's fake provider or `tests/support/model-server.ts`.
 - Hooks live in `.vite-hooks/`. Don't edit the generated `.vite-hooks/_/`, and don't bypass hooks with `--no-verify`.
+- Commit messages follow 50/72: aim for a subject within 50 characters, never over 72. Put a blank line before any body and wrap it at 72.
