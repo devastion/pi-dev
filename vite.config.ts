@@ -27,6 +27,7 @@ export default defineConfig({
   },
   test: {
     globalSetup: 'tests/support/types-setup.ts',
+    setupFiles: 'tests/support/own-git.ts',
     testTimeout: 30_000,
   },
   pack: {
