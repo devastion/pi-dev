@@ -129,6 +129,14 @@ To also run the tests against another pi, such as a compiled build: `PI_DEV_TEST
 
 Run `/reload` inside Pi to pick up source changes.
 
+`vp install` turns on the Git hooks in `.vite-hooks/`:
+
+- `pre-commit` formats, lints and type-checks the staged files.
+- `commit-msg` accepts subjects of up to 72 characters, without a type prefix such as `feat:` and without AI or co-author trailers.
+- `pre-push` runs `vp check` and all tests, which takes about 2 minutes.
+
+`vp hooks status` shows whether they are active, and `vp hooks enable` turns them on.
+
 ## Structure
 
 - `extensions/index.ts`: connects everything to pi. While it exists, pi loads no other file in `extensions/`.
@@ -140,3 +148,7 @@ Run `/reload` inside Pi to pick up source changes.
 Dependencies:
 
 - Packages Pi provides (`@earendil-works/pi-*` and `typebox`) belong in `peerDependencies` as `*`, with a matching dev dependency. Other runtime packages belong in `dependencies`.
+
+## Security
+
+[SECURITY.md](SECURITY.md) says how to report a vulnerability, and what counts as one.

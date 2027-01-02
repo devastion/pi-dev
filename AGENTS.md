@@ -38,3 +38,14 @@ release. Add a tool name to select part of the graph. For example, run
 - [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
 
 <!--VITE PLUS END-->
+
+# This project
+
+A pi package that builds and checks pi resources. `README.md` describes its behavior and structure.
+
+- Update `README.md` when commands, flags or behavior change, and `SECURITY.md` when what runs, or what it can access, changes.
+- Never run a checked project's code without trust or `--approve`. `audit` must never install or run the package it inspects.
+- `extensions/index.ts` is the only file in `extensions/` that pi loads. Code that runs inside a pi session belongs in `extensions/session/`.
+- Packages pi provides are `*` peer dependencies with a matching dev dependency.
+- Tests never call a real model. Use pi's fake provider or `tests/support/model-server.ts`.
+- Hooks live in `.vite-hooks/`. Don't edit the generated `.vite-hooks/_/`, and don't bypass hooks with `--no-verify`.
