@@ -4,6 +4,7 @@ import {
   chmodSync,
   existsSync,
   mkdirSync,
+  mkdtempSync,
   readdirSync,
   readFileSync,
   writeFileSync,
@@ -11,7 +12,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { afterEach, describe, expect, it } from 'vite-plus/test';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 import { trace } from '../extensions/runtime/trace-process.ts';
 import type { PiLauncher } from '../extensions/runtime/running-pi.ts';
 import type { ToolCall } from '../extensions/runtime/trace-protocol.ts';
@@ -21,6 +22,8 @@ import { startRpcPi } from './support/rpc-pi.ts';
 import type { RpcPi } from './support/rpc-pi.ts';
 import { createWorkspace } from './support/workspace.ts';
 import type { Workspace } from './support/workspace.ts';
+
+vi.stubEnv('TMPDIR', mkdtempSync(join(tmpdir(), 'pi-dev-traces-')));
 
 const extension = (body: string, head = ''): string =>
   `${head}
