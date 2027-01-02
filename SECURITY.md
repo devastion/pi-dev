@@ -25,8 +25,8 @@ Leave out real credentials.
 ## What does not
 
 - Code you trusted or chose to run has your permissions. `load`, `trace`, `tui`, `release` and `evals` are not sandboxes.
-- `load`, `release` and the automatic load test pass your environment variables, API keys included, to the code they run.
-- `import claude` copies skill folders whole, with any credentials in them.
+- `load`, `doctor --load`, `release`, `evals` and the automatic load test pass your environment variables, API keys included, to the code they run.
+- `import claude` copies skill folders without looking for credentials in them. It leaves out only `.env` files.
 - A package is malicious although `audit` showed nothing unusual. Its report lists facts and is not proof of safety.
 
 Report problems in pi itself to [pi](https://github.com/earendil-works/pi).

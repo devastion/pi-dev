@@ -1,19 +1,23 @@
-message=$(sed -e '/^# -* >8/,$d' -e '/^#/d' "$1")
-subject=$(printf '%s\n' "$message" | head -n 1)
+export LC_ALL=C
 
-case $subject in
-  Merge\ *|Revert\ *|fixup!*|squash!*|amend!*) exit 0 ;;
-esac
+message=$(sed -e '/^# -* >8/,$d' -e '/^#/d' "$1")
+subject=$(printf '%s\n' "$message" | sed -n '/[^[:space:]]/{p;q;}')
 
 fail() {
   echo "commit-msg: $1" >&2
   exit 1
 }
 
-[ "${#subject}" -le 72 ] || fail 'keep the subject within 72 characters'
+if printf '%s\n' "$message" | grep -Eiq '^((co-authored|assisted|generated)-by|claude-session):|^[^[:alpha:]]*generated (with|by) .*(claude|codex|copilot|cursor|gemini|chatgpt)'; then
+  fail 'no AI or co-author trailers'
+fi
+
+case $subject in
+  Merge\ *|Revert\ *|fixup!*|squash!*|amend!*) exit 0 ;;
+esac
+
+characters=$(printf '%s' "$subject" | tr -d '\200-\277' | wc -c)
+[ "$characters" -le 72 ] || fail 'keep the subject within 72 characters'
 if printf '%s\n' "$subject" | grep -Eq '^[a-z]+(\([^)]*\))?!?: '; then
   fail 'no type prefix, such as "feat:"'
-fi
-if printf '%s\n' "$message" | grep -Eiq '^co-authored-by:|generated (with|by) .*(claude|codex|copilot|cursor|gemini|chatgpt)'; then
-  fail 'no AI or co-author trailers'
 fi
